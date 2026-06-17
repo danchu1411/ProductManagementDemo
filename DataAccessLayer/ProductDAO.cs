@@ -11,61 +11,60 @@ namespace DataAccessLayer
     {
         private static List<Product>? listProducts;
 
-        static ProductDAO()
-        {
-            Product chai = new Product(1, "Chai", 3, 12, 18);
-            Product chang = new Product(2, "Chang", 1, 23, 19);
-            Product aniseed = new Product(3, "Aniseed Syrup", 2, 10, 10);
-
-            listProducts = new List<Product> { chai, chang, aniseed };
-        }
-
         public static List<Product>? GetProducts()
         {
+            var listProducts = new List<Product>();
+            try
+            {
+                using var db = new MyStoreContext();
+                listProducts = db.Products.ToList();
+            }
+            catch (Exception ex)
+            {
+            }
             return listProducts;
         }
 
         public static void SaveProduct(Product product)
         {
-            listProducts?.Add(product);
+            try
+            {
+                using var context = new MyStoreContext();
+                context.Products.Add(product);
+                context.SaveChanges();
+            }
+            catch(Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
         }
 
         public static void UpdateProduct(Product product)
         {
-            foreach(Product p in listProducts) 
+            try
             {
-                if(p.ProductId == product.ProductId)
-                {
-                    p.ProductName = product.ProductName;
-                    p.CategoryID = product.CategoryID;
-                    p.UnitPrice = product.UnitPrice;
-                    p.UnitsInStock = product.UnitsInStock;
-                }
+                using var context = new MyStoreContext();
+                context.Entry<Product> (product).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+                context.SaveChanges();
+            }
+            catch(Exception ex)
+            {
+                throw new Exception(ex.Message);
             }
         }
 
         public static void DeleteProduct(Product product)
         {
-            foreach (Product p in listProducts)
-            {
-                if (p.ProductId == product.ProductId)
-                {
-                    listProducts.Remove(p);
-                    break;
-                }
-            }
+            using var context = new MyStoreContext();
+            var p1 = context.Products.FirstOrDefault(p => p.ProductId == product.ProductId);
+            context.Products.Remove(p1);
+            context.SaveChanges();
         }
 
         public static Product? GetProductById(int productId)
         {
-            foreach (Product p in listProducts)
-            {
-                if (p.ProductId == productId)
-                {
-                    return p;
-                }
-            }
-            return null;
+            using var db = new MyStoreContext();
+            return db.Products.FirstOrDefault(p => p.ProductId == productId);
         }
     }
 }

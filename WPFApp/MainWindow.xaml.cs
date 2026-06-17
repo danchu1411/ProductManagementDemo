@@ -82,7 +82,7 @@ namespace WPFApp
                 }
 
                 product.ProductName = txtProductName.Text;
-                product.CategoryID = Int32.Parse(cboCategory.SelectedValue.ToString());
+                product.CategoryId = Int32.Parse(cboCategory.SelectedValue.ToString());
                 product.UnitPrice = Decimal.Parse(txtPrice.Text); 
                 product.UnitsInStock = short.Parse(txtUnitsInStock.Text);
                 iProductService.SaveProduct(product);
@@ -111,7 +111,7 @@ namespace WPFApp
                 txtProductName.Text = product.ProductName;
                 txtPrice.Text = product.UnitPrice.ToString();
                 txtUnitsInStock.Text = product.UnitsInStock.ToString();
-                cboCategory.SelectedValue = product.CategoryID;
+                cboCategory.SelectedValue = product.CategoryId;
             }
         }
         
@@ -127,7 +127,7 @@ namespace WPFApp
                 Product product = new Product();
                 product.ProductId = Int32.Parse(txtProductID.Text);
                 product.ProductName = txtProductName.Text;
-                product.CategoryID = Int32.Parse(cboCategory.SelectedValue.ToString());
+                product.CategoryId = Int32.Parse(cboCategory.SelectedValue.ToString());
                 product.UnitPrice = Decimal.Parse(txtPrice.Text);
                 product.UnitsInStock = short.Parse(txtUnitsInStock.Text);
                 iProductService.UpdateProduct(product);
@@ -151,7 +151,7 @@ namespace WPFApp
                     Product product = new Product();
                     product.ProductId = Int32.Parse(txtProductID.Text);
                     product.ProductName = txtProductName.Text;
-                    product.CategoryID = Int32.Parse(cboCategory.SelectedValue.ToString());
+                    product.CategoryId = Int32.Parse(cboCategory.SelectedValue.ToString());
                     product.UnitPrice = Decimal.Parse(txtPrice.Text);
                     iProductService.DeleteProduct(product);
                 }

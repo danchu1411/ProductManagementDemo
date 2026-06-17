@@ -11,14 +11,8 @@ namespace DataAccessLayer
     {
         public static AccountMember GetAccountById(string accountId)
         {
-            AccountMember account = new AccountMember();
-            if (accountId == "PS001")
-            {
-                account.MemberId = accountId;
-                account.MemberPassword = "@1";
-                account.MemberRole = 1;
-            }
-            return account;
+            using var db = new MyStoreContext();
+            return db.AccountMembers.FirstOrDefault(a => a.MemberId == accountId);
         }
     }
 }
