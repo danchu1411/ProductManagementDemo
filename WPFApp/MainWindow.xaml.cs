@@ -71,15 +71,8 @@ namespace WPFApp
             {
                 Product product = new Product();
 
-                var products = iProductService.GetProducts();
-                if (products != null && products.Any())
-                {
-                    product.ProductId = products.Max(p => p.ProductId) + 1;
-                }
-                else
-                {
-                    product.ProductId = 1;
-                }
+                // Do not explicitly set ProductId because it is an Identity column in the database
+                // SQL Server will generate the ID automatically.
 
                 product.ProductName = txtProductName.Text;
                 product.CategoryId = Int32.Parse(cboCategory.SelectedValue.ToString());
