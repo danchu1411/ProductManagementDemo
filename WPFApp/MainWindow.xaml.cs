@@ -1,13 +1,5 @@
-﻿using System.Text;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Services;
 using BusinessObjects;
 
@@ -70,10 +62,6 @@ namespace WPFApp
             try
             {
                 Product product = new Product();
-
-                // Do not explicitly set ProductId because it is an Identity column in the database
-                // SQL Server will generate the ID automatically.
-
                 product.ProductName = txtProductName.Text;
                 product.CategoryId = Int32.Parse(cboCategory.SelectedValue.ToString());
                 product.UnitPrice = Decimal.Parse(txtPrice.Text); 
@@ -162,15 +150,6 @@ namespace WPFApp
             {
                 LoadProductList();
             }
-        }
-
-        private void resetInput()
-        {
-            txtProductID.Text = "";
-            txtProductName.Text = "";
-            txtPrice.Text = "";
-            txtUnitsInStock.Text = "";
-            cboCategory.SelectedValue = 0;
         }
     }
 }
